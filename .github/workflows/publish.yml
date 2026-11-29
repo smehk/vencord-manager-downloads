@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - VencordManager.exe
+      - installer/**
       - .github/workflows/publish.yml
   workflow_dispatch:
 
@@ -39,5 +40,19 @@ jobs:
               throw "La version $tag est antérieure à une version déjà publiée."
             }
           }
-          gh release create $tag $asset --target $env:GITHUB_SHA --title "Vencord Manager $tag" --notes "Télécharge VencordManager.exe pour la première installation. L’application propose ensuite ses mises à jour à l’ouverture."
+
+          # Installateur pour les nouvelles installations. VencordManager.exe reste publié tel quel :
+          # c'est le fichier que les versions installées téléchargent pour se mettre à jour.
+          $iscc = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path -LiteralPath $iscc)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw "Installation d’Inno Setup impossible." }
+          }
+          & $iscc /Qp "/DAppVersion=$version" installer\VencordManager.iss
+          if ($LASTEXITCODE -ne 0) { throw "La compilation de l’installateur a échoué." }
+          $setup = 'dist\VencordManagerSetup.exe'
+          if (!(Test-Path -LiteralPath $setup)) { throw 'Installateur introuvable après compilation.' }
+
+          $notes = "**Nouvelle installation :** télécharge VencordManagerSetup.exe et ouvre-le.`n`n**Déjà installé :** rien à faire, Vencord Manager propose la mise à jour à l’ouverture.`n`nVencordManager.exe est la version portable (sans installation)."
+          gh release create $tag $asset $setup --target $env:GITHUB_SHA --title "Vencord Manager $tag" --notes $notes
           if ($LASTEXITCODE -ne 0) { throw 'La publication a échoué.' }
