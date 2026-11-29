@@ -1,5 +1,7 @@
 # Vencord Manager
 
+**Français** · [English](README.en.md)
+
 Vencord Manager installe [Vencord](https://vencord.dev) sur Discord pour Windows et le tient à jour, avec tes plugins personnels, sans taper une seule commande.
 
 **[⬇️ Télécharger Vencord Manager pour Windows](https://github.com/smehk/vencord-manager-downloads/releases/latest/download/VencordManagerSetup.exe)**
@@ -44,7 +46,7 @@ Tu n'as rien à faire. À chaque ouverture, Vencord Manager vérifie s'il existe
 
 ### En cas de souci
 
-- **Discord ne s'ouvre plus correctement** : dans Vencord Manager, section **Maintenance**, ouvre **Faire les étapes séparément** et clique sur **Retirer Vencord de cette édition**. Discord redevient normal.
+- **Discord ne s'ouvre plus correctement** : dans Vencord Manager, section **Maintenance**, ouvre **Actions avancées** et clique sur **Retirer Vencord de cette édition**. Discord redevient normal.
 - **Une erreur s'affiche** : ferme Vencord Manager, rouvre-le et réessaie. Le message en rouge dans la console indique ce qui bloque.
 - **Désinstaller** : Paramètres Windows → **Applications → Applications installées → Vencord Manager → Désinstaller**. Pense d'abord à retirer Vencord de Discord si tu veux un Discord d'origine.
 
@@ -67,7 +69,7 @@ Installation silencieuse : `VencordManagerSetup.exe /VERYSILENT /SUPPRESSMSGBOXE
 
 - Windows 10 ou 11, .NET Framework 4.x (inclus dans Windows).
 - Microsoft Edge WebView2 (préinstallé sur Windows 11). Il ne sert qu'aux effets animés : sans lui, l'application fonctionne, simplement sans effets.
-- Git, Node.js LTS et la version de pnpm épinglée par Vencord. Ils sont installés via **winget** au premier lancement s'ils manquent.
+- Git, Node.js LTS et la version de pnpm épinglée par Vencord. S'ils manquent, ils sont installés au premier lancement : Git et Node.js via **winget**, pnpm via npm.
 
 ### Fonctionnement
 
