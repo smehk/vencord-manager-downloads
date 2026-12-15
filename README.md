@@ -1,94 +1,96 @@
 # Vencord Manager
 
-**Français** · [English](README.en.md)
+**English** · [Français](README.fr.md)
 
-Vencord Manager installe [Vencord](https://vencord.dev) sur Discord pour Windows et le tient à jour, avec tes plugins personnels, sans taper une seule commande.
+Vencord Manager installs [Vencord](https://vencord.dev) on Discord for Windows and keeps it up to date, along with your own plugins, without typing a single command.
 
-**[⬇️ Télécharger Vencord Manager pour Windows](https://github.com/smehk/vencord-manager-downloads/releases/latest/download/VencordManagerSetup.exe)**
+**[⬇️ Download Vencord Manager for Windows](https://github.com/smehk/vencord-manager-downloads/releases/latest/download/VencordManagerSetup.exe)**
 
-Code source (GPL-3.0) : [github.com/smehk/vencord-manager](https://github.com/smehk/vencord-manager).
+Source code (GPL-3.0): [github.com/smehk/vencord-manager](https://github.com/smehk/vencord-manager).
 
-> Vencord Manager n'est affilié ni à Discord ni à Vencord. Les clients modifiés ne sont pas autorisés par les conditions d'utilisation de Discord : tu les utilises à tes propres risques.
-
----
-
-## 🟢 Je débute, je veux juste que ça marche
-
-### Ce qu'il te faut
-
-- Un PC sous **Windows 10 ou Windows 11**.
-- **Discord installé** sur ton PC (l'application, pas la version navigateur).
-- Une connexion Internet.
-
-### Installer
-
-1. Clique sur le lien **Télécharger** tout en haut de cette page.
-2. Ouvre le fichier `VencordManagerSetup.exe` que tu viens de télécharger.
-3. Si Windows affiche **« Windows a protégé votre ordinateur »** : clique sur **Informations complémentaires**, puis sur **Exécuter quand même**. Ce message apparaît pour toutes les petites applications qui n'ont pas de certificat payant ; il ne veut pas dire que le fichier est dangereux.
-4. Clique sur **Suivant** puis **Installer**. Pas besoin d'être administrateur.
-5. À la fin, laisse la case **Lancer Vencord Manager** cochée et clique sur **Terminer**.
-
-### Premier lancement
-
-La première fois, Vencord Manager prépare tout tout seul : il installe les outils dont il a besoin (Git, Node.js et pnpm) puis télécharge Vencord. **Ça peut prendre quelques minutes.** Si Windows te demande une autorisation pendant ce temps, accepte-la.
-
-### Mettre Vencord sur Discord
-
-1. Dans Vencord Manager, choisis ta version de Discord (en général **Stable**).
-2. Clique sur le gros bouton **Appliquer à Stable**.
-3. Discord se ferme puis se relance tout seul, avec Vencord. C'est fini !
-
-Pour activer des plugins : dans Discord, ouvre **Paramètres utilisateur → Vencord → Plugins**.
-
-### Les mises à jour
-
-Tu n'as rien à faire. À chaque ouverture, Vencord Manager vérifie s'il existe une nouvelle version et **te propose de l'installer** : clique sur **Oui**, il se met à jour et redémarre.
-
-### En cas de souci
-
-- **Discord ne s'ouvre plus correctement** : dans Vencord Manager, section **Maintenance**, ouvre **Actions avancées** et clique sur **Retirer Vencord de cette édition**. Discord redevient normal.
-- **Une erreur s'affiche** : ferme Vencord Manager, rouvre-le et réessaie. Le message en rouge dans la console indique ce qui bloque.
-- **Désinstaller** : Paramètres Windows → **Applications → Applications installées → Vencord Manager → Désinstaller**. Pense d'abord à retirer Vencord de Discord si tu veux un Discord d'origine.
+> Vencord Manager is not affiliated with Discord or Vencord. Modified clients are not allowed by Discord's terms of service: you use them at your own risk.
 
 ---
 
-## 🔧 Je m'y connais
+## 🟢 I'm new, I just want it to work
 
-### Téléchargements
+### What you need
 
-Chaque [version](https://github.com/smehk/vencord-manager-downloads/releases) contient deux fichiers :
+- A PC running **Windows 10 or Windows 11**.
+- **Discord installed** on your PC (the app, not the browser version).
+- An internet connection.
 
-| Fichier | Usage |
+### Install
+
+1. Click the **Download** link at the top of this page.
+2. Open the `VencordManagerSetup.exe` file you just downloaded.
+3. If Windows shows **“Windows protected your PC”**: click **More info**, then **Run anyway**. This message appears for every small app without a paid certificate; it does not mean the file is dangerous.
+4. Click **Next**, then **Install**. No need to be an administrator.
+5. At the end, leave **Launch Vencord Manager** checked and click **Finish**.
+
+### First launch
+
+The first time, Vencord Manager sets everything up on its own: it installs the tools it needs (Git, Node.js and pnpm), then downloads Vencord. **This can take a few minutes.** If Windows asks for permission in the meantime, accept it.
+
+To switch the interface to English, open **Settings** (the button at the bottom left) and pick **English** under the interface language.
+
+### Put Vencord on Discord
+
+1. In Vencord Manager, choose your Discord version (usually **Stable**).
+2. Click the big **Apply to Stable** button.
+3. Discord closes and restarts on its own, with Vencord. That's it.
+
+To turn on plugins: in Discord, open **User Settings → Vencord → Plugins**.
+
+### Updates
+
+You have nothing to do. Every time it opens, Vencord Manager checks for a new version and **offers to install it**: click **Yes**, it updates and restarts.
+
+### If something goes wrong
+
+- **Discord no longer opens correctly**: in Vencord Manager, in the **Maintenance** section, open **Advanced actions** and click **Remove Vencord from this edition**. Discord goes back to normal.
+- **An error shows up**: close Vencord Manager, open it again and retry. The red message in the console tells you what is blocking.
+- **Uninstall**: Windows Settings → **Apps → Installed apps → Vencord Manager → Uninstall**. Remove Vencord from Discord first if you want an unmodified Discord.
+
+---
+
+## 🔧 I know my way around
+
+### Downloads
+
+Every [release](https://github.com/smehk/vencord-manager-downloads/releases) contains two files:
+
+| File | Use |
 | --- | --- |
-| `VencordManagerSetup.exe` | Installateur (Inno Setup), par utilisateur, sans élévation. Raccourcis, entrée dans « Applications installées », désinstalleur. Installe le runtime WebView2 s'il manque. |
-| `VencordManager.exe` | Version portable, un seul fichier. C'est aussi le fichier que l'application télécharge pour se mettre à jour. |
+| `VencordManagerSetup.exe` | Installer (Inno Setup), per user, no elevation. Shortcuts, an entry in “Installed apps”, an uninstaller. Installs the WebView2 runtime if it is missing. |
+| `VencordManager.exe` | Portable version, a single file. It is also the file the app downloads to update itself. |
 
-Installation silencieuse : `VencordManagerSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.
+Silent install: `VencordManagerSetup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART`.
 
-### Configuration requise
+### Requirements
 
-- Windows 10 ou 11, .NET Framework 4.x (inclus dans Windows).
-- Microsoft Edge WebView2 (préinstallé sur Windows 11). Il ne sert qu'aux effets animés : sans lui, l'application fonctionne, simplement sans effets.
-- Git, Node.js LTS et la version de pnpm épinglée par Vencord. S'ils manquent, ils sont installés au premier lancement : Git et Node.js via **winget**, pnpm via npm.
+- Windows 10 or 11, .NET Framework 4.x (included in Windows).
+- Microsoft Edge WebView2 (preinstalled on Windows 11). It is only used for the animated effects: without it, the app works, just without effects.
+- Git, Node.js LTS and the pnpm version pinned by Vencord. If they are missing, they are installed on first launch: Git and Node.js through **winget**, pnpm through npm.
 
-### Fonctionnement
+### How it works
 
-- Le Manager clone **Vencord officiel** (`Documents\Vencord` par défaut, modifiable), le compile avec `pnpm build`, puis le branche sur Discord avec l'installateur officiel `VencordInstallerCli.exe` (installation « dev » qui pointe vers ta compilation locale).
-- Tes plugins personnels vont dans `src/userplugins` du dossier Vencord. Tu peux les importer par glisser-déposer dans l'onglet Plugins.
-- Avant chaque mise à jour de Vencord, tes modifications locales sont mises de côté (`git stash`), puis réappliquées.
-- Éditions de Discord reconnues : Stable, PTB, Canary et Dev.
+- The Manager clones **official Vencord** (`Documents\Vencord` by default, can be changed), builds it with `pnpm build`, then connects it to Discord with the official installer `VencordInstallerCli.exe` (a “dev” install that points to your local build).
+- Your own plugins go into `src/userplugins` in the Vencord folder. You can import them by drag and drop in the Plugins tab.
+- Before each Vencord update, your local changes are set aside (`git stash`), then reapplied.
+- Supported Discord editions: Stable, PTB, Canary and Dev.
 
-### Emplacements
+### Locations
 
-| Quoi | Où |
+| What | Where |
 | --- | --- |
-| Application installée | `%LOCALAPPDATA%\Programs\Vencord Manager` |
-| Réglages | `%LOCALAPPDATA%\VencordLauncher\preferences.txt` |
-| Caches (effets, installateur Vencord) | `%LOCALAPPDATA%\VencordLauncher\` |
-| Sources de Vencord | `Documents\Vencord` (par défaut) |
+| Installed app | `%LOCALAPPDATA%\Programs\Vencord Manager` |
+| Settings | `%LOCALAPPDATA%\VencordLauncher\preferences.txt` |
+| Caches (effects, Vencord installer) | `%LOCALAPPDATA%\VencordLauncher\` |
+| Vencord source | `Documents\Vencord` (default) |
 
-La désinstallation supprime l'application et les caches, mais conserve tes réglages et ton dossier Vencord.
+Uninstalling removes the app and the caches, but keeps your settings and your Vencord folder.
 
-### Mises à jour automatiques
+### Automatic updates
 
-Au démarrage, l'application interroge `releases/latest` de ce dépôt via l'API GitHub. Si la version publiée est plus récente, elle propose de l'installer. Le fichier téléchargé est vérifié (empreinte SHA-256 fournie par GitHub, taille, nom de produit et numéro de version) avant de remplacer l'exécutable, avec retour en arrière en cas d'échec.
+On startup, the app queries this repository's `releases/latest` through the GitHub API. If the published version is newer, it offers to install it. The downloaded file is checked (SHA-256 digest provided by GitHub, size, product name and version number) before it replaces the executable, with a rollback if anything fails.
